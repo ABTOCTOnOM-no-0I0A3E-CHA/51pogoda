@@ -34,7 +34,7 @@ npm start
 app/                     Next App Router: только роутинг и SEO
   layout.tsx             общий layout, шрифт, метаданные, шапка
   page.tsx               / — главная
-  [city]/page.tsx        /:city — страница города (SSG + ISR)
+  [city]/page.tsx        /:city — страница города (ISR)
   sitemap.ts robots.ts not-found.tsx
 
 src/

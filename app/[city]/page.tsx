@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CITIES, type City } from "@/entities/city";
+import type { City } from "@/entities/city";
 import { getCityMerged } from "@/entities/city/lib/registry";
 import { prepName } from "@/entities/city/lib/declension";
 import { CityPage } from "@/views/city";
@@ -15,8 +15,12 @@ interface PageProps {
   params: Promise<{ city: string }>;
 }
 
+/*
+  На сборке ничего не пререндерим: недоступность MET роняла бы весь деплой.
+  Пустой список сохраняет ISR — страница строится при первом заходе.
+*/
 export function generateStaticParams() {
-  return CITIES.filter((c) => c.kind === "город").map((c) => ({ city: c.slug }));
+  return [];
 }
 
 const KIND_LABEL: Record<string, string> = {

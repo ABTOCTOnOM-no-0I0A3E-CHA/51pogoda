@@ -72,7 +72,7 @@ docker compose up -d --build
 app/
 ├── layout.tsx              корневой layout: <html>, шрифт Inter (next/font), SiteHeader, метадата
 ├── page.tsx                / — главная. force-dynamic, читает куки → рендерит views/home
-├── [city]/page.tsx         /<slug> — страница точки. revalidate 1800, generateStaticParams (kind="город")
+├── [city]/page.tsx         /<slug> — страница точки. revalidate 1800, строится при первом заходе
 ├── [city]/opengraph-image.tsx   og:image точки (next/og, 1200×630)
 ├── opengraph-image.tsx     og:image главной
 ├── manifest.ts             PWA-манифест (установка на домашний экран)
@@ -279,8 +279,8 @@ stale-while-revalidate=43200` (CDN кэш 6ч + 12ч stale).
 ### Модель рендеринга
 - **Главная `/`** — `force-dynamic`: читает куки на сервере (персонализация без
   мерцания), полный ре-рендер на каждый запрос. Блоки стримятся через `<Suspense>`.
-- **Страница точки `/[city]`** — ISR `revalidate 1800`. На сборке пререндерятся
-  только `kind="город"` (16 шт.); остальные — on-demand (`dynamicParams`).
+- **Страница точки `/[city]`** — ISR `revalidate 1800`. На сборке не пререндерится
+  (сбой MET не должен ронять деплой); все точки — on-demand при первом заходе.
 - **Деградация при сбое MET** — страница не падает: герой → `HeroUnavailable`,
   метеограмма и рассвет/закат рендерятся независимо.
 - **Консенсус Open-Meteo** — SSR с таймаутом 3 с. Не влияет на основной
