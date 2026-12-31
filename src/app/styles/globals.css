@@ -1,3 +1,13 @@
+/* Arial с метриками Inter — пока шрифт грузится, текст не прыгает */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -8,7 +18,7 @@ body {
 }
 
 body {
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-latin), var(--font-cyrillic), "Inter Fallback", system-ui, -apple-system, sans-serif;
   background: #ffffff;
   color: #15212b;
   -webkit-font-smoothing: antialiased;

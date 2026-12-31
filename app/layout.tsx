@@ -1,16 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { SiteHeader } from "@/widgets/site-header";
 import { CookieNotice } from "@/shared/ui";
 import { SITE, NOINDEX } from "@/shared/config/site";
 import "@/app/styles/globals.css";
 
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+/*
+  Inter лежит в проекте (вариативный, 100–900): сборка не ходит в Google Fonts.
+  Два файла = те же сабсеты, что отдавал Google. У латиницы фолбэк выключен,
+  иначе кириллица бралась бы из него, не доходя до второго файла.
+*/
+const interLatin = localFont({
+  src: "../src/app/fonts/inter-latin.woff2",
+  weight: "100 900",
   display: "swap",
-  variable: "--font-sans",
+  variable: "--font-latin",
+  adjustFontFallback: false,
+});
+const interCyrillic = localFont({
+  src: "../src/app/fonts/inter-cyrillic.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-cyrillic",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -62,7 +75,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={inter.variable}>
+    <html lang="ru" className={`${interLatin.variable} ${interCyrillic.variable}`}>
       <head>
         <link rel="preconnect" href="https://www.windy.com" />
         <link rel="dns-prefetch" href="https://www.windy.com" />
