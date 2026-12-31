@@ -6,6 +6,24 @@ const MONTHS_GEN = [
 
 export const MURMANSK_TZ = "Europe/Moscow";
 
+/*
+  Форматтеры создаём один раз: конструктор Intl.DateTimeFormat дорогой, а эти
+  функции вызываются тысячи раз за рендер (каждый час прогноза каждого города).
+*/
+const HHMM_FMT = new Intl.DateTimeFormat("ru-RU", {
+  timeZone: MURMANSK_TZ,
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+});
+const PARTS_FMT = new Intl.DateTimeFormat("en-US", {
+  timeZone: MURMANSK_TZ,
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  weekday: "short",
+});
+
 /* Знаковая температура: +14°, 0°, −3° (минус — типографский, не дефис) */
 export function signedTemp(value: number): string {
   const rounded = Math.round(value);
@@ -28,12 +46,7 @@ export function headerDate(date: Date): string {
 
 /* «14:00» */
 export function hhmm(date: Date): string {
-  return new Intl.DateTimeFormat("ru-RU", {
-    timeZone: MURMANSK_TZ,
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(date);
+  return HHMM_FMT.format(date);
 }
 
 export function weekdayShort(date: Date): string {
@@ -66,15 +79,7 @@ interface ZonedParts {
 }
 
 function zonedParts(date: Date): ZonedParts {
-  const fmt = new Intl.DateTimeFormat("en-US", {
-    timeZone: MURMANSK_TZ,
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-    weekday: "short",
-  });
-
-  const map = new Map(fmt.formatToParts(date).map((p) => [p.type, p.value]));
+  const map = new Map(PARTS_FMT.formatToParts(date).map((p) => [p.type, p.value]));
   const weekdayIndex = WEEKDAYS_EN.indexOf(map.get("weekday") ?? "");
 
   return {
